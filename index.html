@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM Gás – Jardim Paquetá, Belo Horizonte</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --jm-blue:     #111111;   /* Preto JM (fundo logo) */
+    --jm-blue2:    #222222;   /* Preto suave */
+    --jm-red:      #D95A2B;   /* Laranja/terra JM (detalhe da logo) */
+    --jm-yellow:   #E8793A;   /* Laranja claro */
+    --jm-light:    #F5F5F5;   /* Fundo claro neutro */
+    --jm-white:    #FFFFFF;
+    --jm-gray:     #6B7A80;
+    --jm-border:   #E0E0E0;
+    --radius:      8px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--jm-white);
+    color: #1a2840;
+    line-height: 1.65;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--jm-blue);
+    color: rgba(255,255,255,.75);
+    font-size: .8rem;
+    padding: .4rem 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; flex-wrap: wrap;
+  }
+  .topbar a { color: rgba(255,255,255,.85); text-decoration: none; }
+  .topbar strong { color: var(--jm-yellow); }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--jm-white);
+    border-bottom: 3px solid #111;
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+
+  /* Logo JM */
+  .logo-wrap { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+  .logo-icon {
+    width: 52px; height: 52px; border-radius: 8px;
+    background: #111;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  .logo-text { line-height: 1; }
+  .logo-jm {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 1.55rem;
+    color: #111; letter-spacing: -1px;
+  }
+  .logo-jm span { color: var(--jm-red); font-weight: 900; }
+  .logo-sub { font-size: .68rem; color: var(--jm-gray); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+  nav { display: flex; gap: 1.5rem; align-items: center; }
+  nav a {
+    color: var(--jm-blue); text-decoration: none;
+    font-size: .88rem; font-weight: 600;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--jm-red); }
+
+  .btn-wpp-nav {
+    background: #25D366; color: white !important;
+    padding: .5rem 1.1rem; border-radius: var(--radius);
+    font-weight: 700 !important; font-size: .85rem !important;
+    display: flex; align-items: center; gap: .4rem;
+    transition: opacity .2s;
+  }
+  .btn-wpp-nav:hover { opacity: .88; }
+
+  /* ── HERO ── */
+  #hero {
+    background: linear-gradient(135deg, var(--jm-blue) 0%, var(--jm-blue2) 60%, #1e5ab8 100%);
+    padding: 70px 8vw 60px;
+    display: grid; grid-template-columns: 1fr 420px; gap: 3rem; align-items: center;
+    position: relative; overflow: hidden;
+    min-height: 540px;
+  }
+
+  /* Subtle diagonal stripe pattern */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,.03) 0px,
+      rgba(255,255,255,.03) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+    pointer-events: none;
+  }
+
+  /* Red accent bar on left */
+  #hero::after {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--jm-red);
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: rgba(232,34,42,.18); border: 1px solid rgba(232,34,42,.4);
+    color: #ff8a8e; font-size: .78rem; font-weight: 700;
+    padding: .3rem .8rem; border-radius: 20px; letter-spacing: .5px;
+    margin-bottom: 1rem; text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    color: var(--jm-white); line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero-title .red { color: var(--jm-yellow); }
+
+  .hero-sub {
+    color: rgba(255,255,255,.75); font-size: 1rem;
+    max-width: 460px; margin-bottom: 2rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; align-items: stretch; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    background: var(--jm-red); color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: .9rem;
+    padding: .85rem 1.4rem; border-radius: var(--radius);
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 15px rgba(217,90,43,.4);
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: #b84a20; transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border: 2px solid rgba(255,255,255,.35); color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: .9rem;
+    padding: .85rem 1.4rem; border-radius: var(--radius);
+    text-decoration: none; cursor: pointer; background: transparent;
+    transition: border-color .2s, background .2s;
+    white-space: nowrap;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,.08); }
+
+  /* Hero card / highlights */
+  .hero-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 14px; padding: 2rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    color: var(--jm-yellow); text-transform: uppercase;
+    letter-spacing: .5px; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+
+  .highlight-item {
+    display: flex; align-items: flex-start; gap: .75rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .highlight-item:last-child { border-bottom: none; }
+
+  .hi-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--jm-red); flex-shrink: 0; margin-top: 6px;
+  }
+  .hi-text { color: rgba(255,255,255,.85); font-size: .9rem; }
+  .hi-text strong { color: white; display: block; }
+
+  /* ── PRODUTOS ── */
+  #produtos { background: var(--jm-light); padding: 70px 8vw; }
+
+  .sec-header { margin-bottom: 2.5rem; }
+  .sec-eyebrow {
+    font-size: .72rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--jm-red);
+    margin-bottom: .4rem;
+  }
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: clamp(1.7rem, 3vw, 2.4rem);
+    color: var(--jm-blue); line-height: 1.15;
+  }
+  .sec-sub { color: var(--jm-gray); font-size: .95rem; margin-top: .5rem; }
+
+  .divider {
+    width: 48px; height: 4px;
+    background: var(--jm-red);
+    border-radius: 2px; margin: .75rem 0 1rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--jm-white);
+    border-radius: 12px;
+    border: 2px solid var(--jm-border);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    border-color: var(--jm-red);
+    box-shadow: 0 8px 28px rgba(217,90,43,.15);
+    transform: translateY(-4px);
+  }
+
+  .card-top {
+    background: linear-gradient(135deg, var(--jm-blue) 0%, var(--jm-blue2) 100%);
+    padding: 2rem 1.5rem;
+    text-align: center; position: relative;
+    min-height: 200px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .card-top::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    background: var(--jm-red);
+  }
+
+  .card-tag {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--jm-yellow); color: var(--jm-blue);
+    font-size: .65rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1px; padding: .2rem .55rem; border-radius: 4px;
+  }
+
+  .card-icon {
+    width: 80px; height: 100px; margin: 0 auto .6rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-size {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 1.6rem;
+    color: var(--jm-white); line-height: 1.2;
+  }
+
+  .card-body {
+    padding: 1.4rem 1.5rem;
+    display: flex; flex-direction: column;
+    flex: 1;
+  }
+  .card-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--jm-blue); margin-bottom: .3rem;
+  }
+  .card-desc { font-size: .83rem; color: var(--jm-gray); margin-bottom: 1rem; flex: 1; }
+
+  .card-price {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 2rem;
+    color: var(--jm-red); line-height: 1;
+  }
+  .card-price sup { font-size: 1rem; vertical-align: super; }
+  .card-price small { font-size: .8rem; color: var(--jm-gray); font-weight: 500; }
+
+  .card-btn {
+    margin-top: 1.1rem; width: 100%;
+    background: var(--jm-blue); color: white;
+    border: none; padding: .75rem; border-radius: var(--radius);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: .88rem;
+    cursor: pointer; transition: background .2s;
+    align-self: flex-end;
+    text-decoration: none;
+    text-align: center;
+    display: inline-block;
+  }
+  .card-btn:hover { background: var(--jm-red); }
+
+  /* ── DIFERENCIAIS ── */
+  #diferenciais { background: var(--jm-white); padding: 70px 8vw; }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.2rem; margin-top: 2.5rem;
+  }
+
+  .diff-card {
+    text-align: center; padding: 2rem 1rem;
+    border-radius: 12px; border: 1.5px solid var(--jm-border);
+    display: flex; flex-direction: column; align-items: center;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .diff-card:hover { border-color: var(--jm-red); box-shadow: 0 4px 20px rgba(217,90,43,.1); }
+
+  .diff-icon-wrap {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--jm-light); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    border: 2px solid #ccc;
+  }
+
+  .diff-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: .95rem;
+    color: var(--jm-blue); margin-bottom: .4rem;
+  }
+  .diff-text { font-size: .82rem; color: var(--jm-gray); line-height: 1.5; }
+
+  /* ── PEDIDO ── */
+  #pedido { background: var(--jm-light); padding: 70px 8vw; }
+
+  .order-wrap {
+    display: grid; grid-template-columns: 1fr 380px; gap: 3rem; align-items: start;
+  }
+
+  .order-form {
+    background: white; border-radius: 14px; padding: 2.5rem;
+    border: 1.5px solid var(--jm-border);
+    box-shadow: 0 4px 24px rgba(13,46,110,.06);
+  }
+
+  .form-head {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 1.4rem;
+    color: var(--jm-blue); padding-bottom: 1rem;
+    border-bottom: 3px solid var(--jm-red); margin-bottom: 1.5rem;
+  }
+
+  .fg { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .fg-full { grid-column: 1/-1; }
+
+  label { display: block; font-size: .79rem; font-weight: 700; color: #3a4a6a; margin-bottom: .3rem; text-transform: uppercase; letter-spacing: .3px; }
+
+  input, select, textarea {
+    width: 100%; padding: .65rem .9rem;
+    border: 1.5px solid var(--jm-border); border-radius: var(--radius);
+    font-family: 'Open Sans', sans-serif; font-size: .9rem;
+    color: #1a2840; background: var(--jm-light);
+    transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--jm-blue2); background: white; }
+  textarea { min-height: 72px; resize: vertical; }
+
+  .form-submit {
+    margin-top: 1.4rem; width: 100%;
+    background: var(--jm-red); color: white; border: none;
+    padding: 1rem; border-radius: var(--radius);
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .6rem;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 14px rgba(232,34,42,.35);
+  }
+  .form-submit:hover { background: #c91920; transform: translateY(-2px); }
+
+  .wpp-alt {
+    margin-top: .9rem; display: flex; align-items: center; gap: 1rem;
+    background: #25D366; color: white;
+    border-radius: var(--radius); padding: 1rem 1.4rem;
+    text-decoration: none; font-weight: 700; font-size: .92rem;
+    transition: opacity .2s;
+  }
+  .wpp-alt:hover { opacity: .9; }
+
+  /* Info sidebar */
+  .order-info { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .info-box {
+    background: white; border-radius: 12px; padding: 1.4rem;
+    border-left: 4px solid var(--jm-blue);
+    box-shadow: 0 2px 12px rgba(13,46,110,.06);
+    display: flex; gap: .9rem; align-items: flex-start;
+  }
+  .info-box.red { border-color: var(--jm-red); }
+  .info-box.yellow { border-color: var(--jm-yellow); }
+
+  .info-ico {
+    width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px;
+    background: var(--jm-light);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .info-box h5 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: .9rem; color: var(--jm-blue); margin-bottom: .15rem; }
+  .info-box p { font-size: .82rem; color: var(--jm-gray); }
+
+  /* Horário box */
+  .hours-box {
+    background: var(--jm-blue); color: white;
+    border-radius: 12px; padding: 1.4rem;
+  }
+  .hours-box h5 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: .95rem;
+    color: var(--jm-yellow); margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .hour-row { display: flex; justify-content: space-between; font-size: .83rem; padding: .35rem 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .hour-row:last-child { border: none; }
+  .hour-row span:last-child { color: var(--jm-yellow); font-weight: 600; }
+
+  /* ── AVALIAÇÕES ── */
+  #avaliacoes { background: var(--jm-white); padding: 70px 8vw; }
+
+  .rating-hero {
+    display: flex; align-items: center; gap: 2rem;
+    padding: 2rem; background: var(--jm-blue); border-radius: 14px;
+    margin-bottom: 2rem; flex-wrap: wrap;
+  }
+  .rating-num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 4rem;
+    color: var(--jm-yellow); line-height: 1;
+  }
+  .rating-stars { color: var(--jm-yellow); font-size: 1.5rem; }
+  .rating-count { color: rgba(255,255,255,.7); font-size: .85rem; }
+  .rating-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 1.1rem; color: white; margin-bottom: .25rem;
+  }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.2rem;
+  }
+
+  .review-card {
+    border: 1.5px solid var(--jm-border); border-radius: 12px; padding: 1.5rem;
+    transition: border-color .2s;
+  }
+  .review-card:hover { border-color: var(--jm-blue2); }
+
+  .rev-stars { color: var(--jm-yellow); font-size: .9rem; margin-bottom: .6rem; letter-spacing: 2px; }
+  .rev-text { font-size: .88rem; color: #3a4a6a; font-style: italic; margin-bottom: 1rem; }
+
+  .rev-author { display: flex; align-items: center; gap: .7rem; }
+  .rev-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--jm-blue); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: .85rem;
+  }
+  .rev-name { font-weight: 700; font-size: .85rem; }
+  .rev-loc { font-size: .75rem; color: var(--jm-gray); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--jm-blue); color: rgba(255,255,255,.7);
+    padding: 3.5rem 8vw 2rem;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+
+  .footer-brand-logo {
+    display: flex; align-items: center; gap: .7rem; margin-bottom: .9rem;
+  }
+
+  .footer-logo-box {
+    width: 44px; height: 44px; border-radius: 6px;
+    background: var(--jm-red);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .footer-logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 1.4rem; color: white; letter-spacing: -1px;
+  }
+
+  .footer-brand p { font-size: .85rem; max-width: 240px; }
+
+  .footer-col h5 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: .78rem;
+    text-transform: uppercase; letter-spacing: 2px;
+    color: var(--jm-yellow); margin-bottom: 1rem;
+  }
+  .footer-col a {
+    display: block; color: rgba(255,255,255,.65); text-decoration: none;
+    font-size: .85rem; margin-bottom: .5rem; transition: color .2s;
+  }
+  .footer-col a:hover { color: white; }
+
+  .footer-address { font-size: .83rem; line-height: 1.8; }
+  .footer-address strong { color: var(--jm-yellow); display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: .3rem; }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .78rem; flex-wrap: wrap; gap: .5rem;
+  }
+
+  /* Float WPP */
+  .float-wpp {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 18px rgba(37,211,102,.5);
+    text-decoration: none; transition: transform .2s;
+  }
+  .float-wpp:hover { transform: scale(1.1); }
+
+  /* ── SOBRE NÓS ── */
+  #sobre {
+    background: #111;
+    padding: 80px 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #sobre::before {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0;
+    width: 5px;
+    background: var(--jm-red);
+  }
+
+  /* subtle grid texture */
+  #sobre::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .sobre-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .sobre-logo-big {
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .sobre-logo-box {
+    width: 220px; height: 220px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.08);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+
+  .sobre-eyebrow {
+    font-size: .72rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--jm-red);
+    margin-bottom: .5rem;
+  }
+
+  .sobre-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    color: #fff; line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+
+  .sobre-title span { color: var(--jm-red); }
+
+  .sobre-text {
+    color: rgba(255,255,255,.65);
+    font-size: .95rem;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+
+  .sobre-nums {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .sobre-num-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .sobre-num-val {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 2.2rem;
+    color: var(--jm-red); line-height: 1;
+    margin-bottom: .2rem;
+  }
+
+  .sobre-num-lbl {
+    font-size: .78rem; color: rgba(255,255,255,.5);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  .sobre-badges {
+    display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem;
+  }
+
+  .sobre-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: rgba(217,90,43,.15);
+    border: 1px solid rgba(217,90,43,.35);
+    color: #e8874f;
+    font-size: .8rem; font-weight: 700;
+    padding: .35rem .8rem; border-radius: 20px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .diff-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 920px) {
+    #hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-sub { max-width: 100%; }
+    .hero-btns { justify-content: center; }
+    .hero-card { display: none; }
+    .order-wrap { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .diff-grid { grid-template-columns: repeat(2, 1fr); }
+    .sobre-layout { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .sobre-logo-big { order: -1; }
+    .sobre-nums { max-width: 360px; margin: 2rem auto; }
+    .sobre-badges { justify-content: center; }
+  }
+  @media (max-width: 580px) {
+    .fg { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    nav .btn-wpp-nav { display: none; }
+    .topbar { display: none; }
+    .rating-hero { flex-direction: column; text-align: center; }
+    .products-grid { grid-template-columns: 1fr; }
+    .diff-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-btns { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-outline { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>📍 Rua Póvoa de Varzim, 661 – Jardim Paquetá, Belo Horizonte – MG</span>
+  <span><strong>Seg-Sexta: 08h às 18h</strong> &nbsp;|&nbsp; Domingo: fechados &nbsp;|&nbsp; <a href="tel:+5531999999999">(31) 9 9999-9999</a></span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo-wrap" href="#">
+    <div class="logo-icon">
+      <!-- Logo JM Gás fiel: ícone botijão branco + detalhe laranja -->
+      <svg width="38" height="44" viewBox="0 0 38 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Detalhe laranja (boca do botijão) -->
+        <rect x="12" y="2" width="14" height="5" rx="2.5" fill="#D95A2B"/>
+        <!-- Corpo do ícone JM (letra M estilizada formando botijão) -->
+        <path d="M5 12 L19 24 L33 12" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M5 12 L5 34 Q5 41 19 41 Q33 41 33 34 L33 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- Base -->
+        <path d="M10 38 Q10 42 19 42 Q28 42 28 38" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-jm">JM <span>Gás</span></div>
+    </div>
+  </a>
+  <nav>
+    <a href="#sobre">Sobre Nós</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#pedido">Pedido</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="https://wa.me/553134981593?text=Olá! Quero pedir um botijão." target="_blank" class="btn-wpp-nav">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="#ff8a8e"><circle cx="6" cy="6" r="6"/></svg>
+      Entrega em até 20 min · Região Pampulha
+    </div>
+    <h1 class="hero-title">
+      JM Gás<br>
+      <span class="red">com Segurança</span><br>
+      na sua porta.
+    </h1>
+    <p class="hero-sub">
+      Revenda autorizada localizada no Jardim Paquetá, BH. Botijões originais, entrega rápida e atendimento de confiança há anos na região.
+    </p>
+    <div class="hero-btns">
+      <a href="tel:3134981593" class="btn-primary">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.05 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        Faça seu Pedido por Telefone
+      </a>
+      <a href="https://wa.me/553134981593?text=Olá! Quero pedir um botijão." target="_blank" class="btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir pelo WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-title">
+      <svg width="16" height="16" fill="#F5A800" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+      Por que escolher a JM Gás?
+    </div>
+    <div class="highlight-item">
+      <div class="hi-dot"></div>
+      <div class="hi-text"><strong>Entrega expressa</strong>Em até 20 minutos na região da Pampulha</div>
+    </div>
+    <div class="highlight-item">
+      <div class="hi-dot"></div>
+      <div class="hi-text"><strong>Produto original e seguro</strong>Botijões lacrados com nota fiscal</div>
+    </div>
+    <div class="highlight-item">
+      <div class="hi-dot"></div>
+      <div class="hi-text"><strong>Pix, cartão ou dinheiro</strong>Você paga na entrega, sem complicação</div>
+    </div>
+    <div class="highlight-item">
+      <div class="hi-dot" style="background:var(--jm-yellow)"></div>
+      <div class="hi-text"><strong>Seg-Sexta: 08h às 18h</strong>Sempre que precisar, a JM está aqui</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Nossos Produtos</p>
+    <h2 class="sec-title">O que a JM Gás oferece</h2>
+    <div class="divider"></div>
+    <p class="sec-sub">Botijões originais para uso doméstico, comercial e o programa federal. Entregamos no conforto da sua casa.</p>
+  </div>
+
+  <div class="products-grid" style="grid-template-columns: repeat(4, 1fr);">
+
+    <!-- P13 -->
+    <div class="product-card">
+      <div class="card-top" style="background:linear-gradient(160deg,#2a2000 0%,#1a1400 100%);">
+        <div class="card-tag">+ Vendido</div>
+        <div class="card-icon">
+          <!-- Botijão P13 dourado -->
+          <svg viewBox="0 0 72 110" fill="none" xmlns="http://www.w3.org/2000/svg" width="60">
+            <defs>
+              <linearGradient id="gold13body" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#7a5500"/>
+                <stop offset="20%" stop-color="#c8960a"/>
+                <stop offset="45%" stop-color="#f5c842"/>
+                <stop offset="65%" stop-color="#e0aa20"/>
+                <stop offset="85%" stop-color="#b07c08"/>
+                <stop offset="100%" stop-color="#6a4800"/>
+              </linearGradient>
+              <linearGradient id="gold13valve" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#8a6200"/>
+                <stop offset="50%" stop-color="#f0c030"/>
+                <stop offset="100%" stop-color="#8a6200"/>
+              </linearGradient>
+              <linearGradient id="gold13ring" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#6a4800"/>
+                <stop offset="40%" stop-color="#d4a012"/>
+                <stop offset="100%" stop-color="#6a4800"/>
+              </linearGradient>
+              <radialGradient id="gold13shine" cx="30%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="rgba(255,240,160,0.35)"/>
+                <stop offset="100%" stop-color="rgba(255,240,160,0)"/>
+              </radialGradient>
+            </defs>
+            <!-- Válvula -->
+            <rect x="29" y="2" width="14" height="6" rx="3" fill="url(#gold13valve)"/>
+            <!-- Pescoço -->
+            <rect x="27" y="7" width="18" height="8" rx="2" fill="url(#gold13ring)"/>
+            <!-- Corpo -->
+            <rect x="16" y="14" width="40" height="72" rx="10" fill="url(#gold13body)"/>
+            <!-- Brilho -->
+            <rect x="16" y="14" width="40" height="72" rx="10" fill="url(#gold13shine)"/>
+            <!-- Faixa central escura com texto -->
+            <rect x="16" y="44" width="40" height="18" fill="rgba(0,0,0,0.35)"/>
+            <text x="36" y="57" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="10" fill="#f5c842">P13</text>
+            <!-- Base -->
+            <ellipse cx="36" cy="86" rx="20" ry="5" fill="rgba(0,0,0,0.3)"/>
+            <rect x="19" y="83" width="34" height="8" rx="4" fill="url(#gold13ring)"/>
+            <!-- Sombra chão -->
+            <ellipse cx="36" cy="105" rx="18" ry="4" fill="rgba(0,0,0,0.2)"/>
+          </svg>
+        </div>
+        <div class="card-size" style="color:#f5c842;">P13</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Botijão 13kg</div>
+        <p class="card-desc">Ideal para uso doméstico. Dura até 30 dias em média.</p>
+        
+        <a href="https://wa.me/553134981593?text=Olá! Quero pedir o Botijão P13 de 13kg." target="_blank" class="card-btn">Pedir este</a>
+      </div>
+    </div>
+
+    <!-- P20 -->
+    <div class="product-card">
+      <div class="card-top" style="background:linear-gradient(160deg,#2a2000 0%,#1a1400 100%);">
+        <div class="card-tag">Médio Porte</div>
+        <div class="card-icon">
+          <!-- Botijão P20 dourado (tamanho intermediário) -->
+          <svg viewBox="0 0 76 115" fill="none" xmlns="http://www.w3.org/2000/svg" width="62">
+            <defs>
+              <linearGradient id="gold20body" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#7a5500"/>
+                <stop offset="18%" stop-color="#c8960a"/>
+                <stop offset="42%" stop-color="#f5c842"/>
+                <stop offset="62%" stop-color="#e0aa20"/>
+                <stop offset="82%" stop-color="#b07c08"/>
+                <stop offset="100%" stop-color="#6a4800"/>
+              </linearGradient>
+              <linearGradient id="gold20valve" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#8a6200"/>
+                <stop offset="50%" stop-color="#f0c030"/>
+                <stop offset="100%" stop-color="#8a6200"/>
+              </linearGradient>
+              <linearGradient id="gold20ring" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#6a4800"/>
+                <stop offset="40%" stop-color="#d4a012"/>
+                <stop offset="100%" stop-color="#6a4800"/>
+              </linearGradient>
+              <radialGradient id="gold20shine" cx="29%" cy="28%" r="58%">
+                <stop offset="0%" stop-color="rgba(255,240,160,0.38)"/>
+                <stop offset="100%" stop-color="rgba(255,240,160,0)"/>
+              </radialGradient>
+            </defs>
+            <!-- Válvula -->
+            <rect x="29" y="2" width="18" height="7" rx="3.5" fill="url(#gold20valve)"/>
+            <!-- Pescoço -->
+            <rect x="26" y="8" width="24" height="9" rx="2.5" fill="url(#gold20ring)"/>
+            <!-- Corpo -->
+            <rect x="13" y="16" width="50" height="78" rx="12" fill="url(#gold20body)"/>
+            <!-- Brilho -->
+            <rect x="13" y="16" width="50" height="78" rx="12" fill="url(#gold20shine)"/>
+            <!-- Faixa central escura com texto -->
+            <rect x="13" y="48" width="50" height="20" fill="rgba(0,0,0,0.35)"/>
+            <text x="38" y="62" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="11" fill="#f5c842">P20</text>
+            <!-- Base -->
+            <rect x="16" y="89" width="44" height="9" rx="4.5" fill="url(#gold20ring)"/>
+            <!-- Sombra chão -->
+            <ellipse cx="38" cy="110" rx="20" ry="4" fill="rgba(0,0,0,0.2)"/>
+          </svg>
+        </div>
+        <div class="card-size" style="color:#f5c842;">P20</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Botijão 20kg</div>
+        <p class="card-desc">Ideal para famílias grandes e pequenos comércios com consumo moderado.</p>
+        
+        <a href="https://wa.me/553134981593?text=Olá! Quero pedir o Botijão P20 de 20kg." target="_blank" class="card-btn">Pedir este</a>
+      </div>
+    </div>
+
+    <!-- P45 -->
+    <div class="product-card">
+      <div class="card-top" style="background:linear-gradient(160deg,#2a2000 0%,#1a1400 100%);">
+        <div class="card-tag">Comercial</div>
+        <div class="card-icon">
+          <!-- Botijão P45 dourado (maior) -->
+          <svg viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="64">
+            <defs>
+              <linearGradient id="gold45body" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#6a4800"/>
+                <stop offset="18%" stop-color="#c49008"/>
+                <stop offset="42%" stop-color="#f5c842"/>
+                <stop offset="62%" stop-color="#dca820"/>
+                <stop offset="82%" stop-color="#a87006"/>
+                <stop offset="100%" stop-color="#5e3e00"/>
+              </linearGradient>
+              <linearGradient id="gold45valve" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#7a5800"/>
+                <stop offset="50%" stop-color="#f0c030"/>
+                <stop offset="100%" stop-color="#7a5800"/>
+              </linearGradient>
+              <linearGradient id="gold45ring" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#5e3e00"/>
+                <stop offset="40%" stop-color="#d4a012"/>
+                <stop offset="100%" stop-color="#5e3e00"/>
+              </linearGradient>
+              <radialGradient id="gold45shine" cx="28%" cy="25%" r="55%">
+                <stop offset="0%" stop-color="rgba(255,240,160,0.4)"/>
+                <stop offset="100%" stop-color="rgba(255,240,160,0)"/>
+              </radialGradient>
+            </defs>
+            <!-- Válvula -->
+            <rect x="30" y="2" width="20" height="8" rx="4" fill="url(#gold45valve)"/>
+            <!-- Pescoço -->
+            <rect x="26" y="9" width="28" height="10" rx="3" fill="url(#gold45ring)"/>
+            <!-- Corpo -->
+            <rect x="12" y="18" width="56" height="84" rx="14" fill="url(#gold45body)"/>
+            <!-- Brilho -->
+            <rect x="12" y="18" width="56" height="84" rx="14" fill="url(#gold45shine)"/>
+            <!-- Faixa dark com texto -->
+            <rect x="12" y="52" width="56" height="22" fill="rgba(0,0,0,0.35)"/>
+            <text x="40" y="67" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="12" fill="#f5c842">P45</text>
+            <!-- Base -->
+            <rect x="15" y="97" width="50" height="10" rx="5" fill="url(#gold45ring)"/>
+            <!-- Sombra -->
+            <ellipse cx="40" cy="116" rx="24" ry="4" fill="rgba(0,0,0,0.2)"/>
+          </svg>
+        </div>
+        <div class="card-size" style="color:#f5c842;">P45</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Botijão 45kg</div>
+        <p class="card-desc">Para comércios, restaurantes e estabelecimentos.</p>
+       
+        <a href="https://wa.me/553134981593?text=Olá! Quero pedir o Botijão P45 de 45kg." target="_blank" class="card-btn">Pedir este</a>
+      </div>
+    </div>
+
+    <!-- Gás do Povo -->
+    <div class="product-card">
+      <div class="card-top" style="background:linear-gradient(160deg,#003d00 0%,#005a00 60%,#002800 100%);">
+        <div class="card-tag" style="background:#FFD700;color:#003d00;">Gov. Federal</div>
+        <div class="card-icon" style="width:90px;height:90px;">
+          <!-- Representação visual do Gás do Povo -->
+          <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" width="90">
+            <defs>
+              <linearGradient id="govGreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#009c3b"/>
+                <stop offset="100%" stop-color="#006825"/>
+              </linearGradient>
+              <linearGradient id="govYellow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e8a000"/>
+                <stop offset="50%" stop-color="#FFD700"/>
+                <stop offset="100%" stop-color="#e8a000"/>
+              </linearGradient>
+              <linearGradient id="govBlue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a3a8c"/>
+                <stop offset="100%" stop-color="#0d2060"/>
+              </linearGradient>
+              <linearGradient id="cylGov" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#004d00"/>
+                <stop offset="30%" stop-color="#00a040"/>
+                <stop offset="60%" stop-color="#009c3b"/>
+                <stop offset="100%" stop-color="#003300"/>
+              </linearGradient>
+            </defs>
+            <!-- Botijão verde (cor do Gás do Povo) -->
+            <!-- Válvula -->
+            <rect x="36" y="4" width="18" height="6" rx="3" fill="url(#govYellow)"/>
+            <!-- Pescoço -->
+            <rect x="33" y="9" width="24" height="8" rx="2" fill="#005a00"/>
+            <!-- Corpo -->
+            <rect x="20" y="16" width="50" height="52" rx="10" fill="url(#cylGov)"/>
+            <!-- Brilho corpo -->
+            <rect x="24" y="18" width="14" height="48" rx="6" fill="rgba(255,255,255,0.07)"/>
+            <!-- Faixa amarela -->
+            <rect x="20" y="34" width="50" height="4" fill="url(#govYellow)"/>
+            <!-- Faixa azul -->
+            <rect x="20" y="38" width="50" height="14" fill="url(#govBlue)"/>
+            <!-- Faixa amarela -->
+            <rect x="20" y="52" width="50" height="4" fill="url(#govYellow)"/>
+            <!-- Texto na faixa azul -->
+            <text x="45" y="49" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="7" fill="white">GÁS DO POVO</text>
+            <!-- Base -->
+            <rect x="23" y="66" width="44" height="8" rx="4" fill="#004000"/>
+            <!-- Sombra -->
+            <ellipse cx="45" cy="80" rx="22" ry="4" fill="rgba(0,0,0,0.25)"/>
+            <!-- Estrelas decorativas (bandeira) -->
+            <text x="45" y="32" text-anchor="middle" font-size="8" fill="#FFD700">★ ★ ★</text>
+          </svg>
+        </div>
+        <div class="card-size" style="color:#FFD700;font-size:1rem;">Gás do<br>Povo</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Gás do Povo</div>
+        <p class="card-desc">Programa do Governo Federal. Subsídio para famílias cadastradas no CadÚnico.</p>
+        <div class="card-price" style="font-size:1.1rem;color:#006825;">Preço<br><small style="font-size:.8rem;color:var(--jm-gray)">subsidiado pelo governo</small></div>
+        <a href="https://wa.me/553134981593?text=Olá! Quero informações sobre o Gás do Povo." target="_blank" class="card-btn" style="background:#006825;">Consultar</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="sec-header" style="text-align:center">
+    <p class="sec-eyebrow">Nosso compromisso</p>
+    <h2 class="sec-title">Segurança, Qualidade e Agilidade</h2>
+    <div class="divider" style="margin:0.75rem auto 0"></div>
+  </div>
+
+  <div class="diff-grid" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="diff-card">
+      <div class="diff-icon-wrap">
+        <svg width="26" height="26" fill="none" stroke="#111" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="diff-title">Produto Seguro</div>
+      <p class="diff-text">Botijões lacrados, certificados e com nota fiscal em todas as entregas.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon-wrap">
+        <svg width="26" height="26" fill="none" stroke="#111" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="diff-title">Entrega Rápida</div>
+      <p class="diff-text">Em até 30 minutos no Paquetá e bairros vizinhos de BH.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon-wrap">
+        <svg width="26" height="26" fill="none" stroke="#111" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+      </div>
+      <div class="diff-title">Pix e Cartão</div>
+      <p class="diff-text">Aceitamos Pix, dinheiro, cartão de débito e crédito na entrega.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon-wrap">
+        <svg width="26" height="26" fill="none" stroke="#111" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="diff-title">Equipe Treinada</div>
+      <p class="diff-text">Entregadores capacitados para instalação correta e segura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE NÓS -->
+<section id="sobre">
+  <div class="sobre-layout">
+
+    <!-- Logo grande -->
+    <div class="sobre-logo-big">
+      <div class="sobre-logo-box">
+        <svg width="150" height="170" viewBox="0 0 150 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Detalhe laranja (boca do botijão) -->
+          <rect x="52" y="8" width="46" height="16" rx="8" fill="#D95A2B"/>
+          <!-- Corpo ícone M/botijão -->
+          <path d="M20 46 L75 88 L130 46" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M20 46 L20 128 Q20 158 75 158 Q130 158 130 128 L130 46" stroke="white" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Base -->
+          <path d="M38 148 Q38 164 75 164 Q112 164 112 148" stroke="white" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <!-- Reflexo/detalhe -->
+          <path d="M20 46 L75 88" stroke="rgba(255,255,255,.25)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Texto -->
+    <div>
+      <p class="sobre-eyebrow">Nossa História</p>
+      <h2 class="sobre-title">
+        Nosso <span>Propósito</span><br>
+        e <span>Sonho</span>
+      </h2>
+
+      <p class="sobre-text">
+        A <strong style="color:white">JM Gás</strong> nasceu com um propósito simples e verdadeiro: oferecer gás e água mineral com agilidade, segurança e o atendimento que toda família merece. Localizada na Rua Póvoa de Varzim, 661, no coração do Jardim Paquetá, estamos a poucos minutos de você.
+      </p>
+      <p class="sobre-text">
+        Ao longo dos anos, construímos uma relação de confiança com centenas de famílias e estabelecimentos da região. Nossa equipe é treinada, nossos produtos são originais e lacrados, e nossa entrega chega em até <strong style="color:white">30 minutos</strong> — todos os dias da semana.
+      </p>
+      <p class="sobre-text">
+        Trabalhamos com botijões P13 e P45, recarga de gás e galões de água de 20L. Tudo para que você não precise sair de casa.
+      </p>
+
+
+      <div class="sobre-badges">
+        <span class="sobre-badge">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Revenda Autorizada ANP
+        </span>
+        <span class="sobre-badge">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Produto Original e Lacrado
+        </span>
+        <span class="sobre-badge">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Entrega 7 Dias por Semana
+        </span>
+        <span class="sobre-badge">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          Pix, Cartão ou Dinheiro
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Entre em Contato</p>
+    <h2 class="sec-title">Faça seu Pedido por Telefone</h2>
+    <div class="divider"></div>
+    <p class="sec-sub">Ligue, mande WhatsApp ou envie um e-mail. Atendemos com rapidez e atenção.</p>
+  </div>
+
+  <div class="order-wrap">
+    <div class="order-form">
+      <div class="form-head">✉️ Entrar em Contato por E-mail</div>
+      <div class="fg">
+        <div>
+          <label for="nome">Seu Nome</label>
+          <input type="text" id="nome" placeholder="Nome completo">
+        </div>
+        <div>
+          <label for="fone">Telefone / WhatsApp</label>
+          <input type="tel" id="fone" placeholder="(31) 9 0000-0000">
+        </div>
+        <div class="fg-full">
+          <label for="email">Seu E-mail</label>
+          <input type="email" id="email" placeholder="seuemail@exemplo.com">
+        </div>
+        <div class="fg-full">
+          <label for="prod">Produto de Interesse</label>
+          <select id="prod">
+            <option value="">Selecione o produto…</option>
+            <option>P13 – Botijão 13kg – R$ 110</option>
+            <option>P20 – Botijão 20kg – R$ 175</option>
+            <option>P45 – Botijão 45kg – R$ 380</option>
+            <option>Gás do Povo – Programa Federal</option>
+          </select>
+        </div>
+        <div class="fg-full">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" style="min-height:110px" placeholder="Olá! Gostaria de mais informações sobre…"></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="enviarEmail()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Enviar Mensagem por E-mail
+      </button>
+      <a href="https://wa.me/553134981593?text=Olá, vi o site da JM Gás e quero fazer um pedido!" target="_blank" class="wpp-alt">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <div>
+          <div style="font-size:.75rem;opacity:.85">Prefere mais rápido?</div>
+          <div>Chamar no WhatsApp</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="order-info">
+      <div class="info-box red">
+        <div class="info-ico">
+          <svg width="20" height="20" fill="none" stroke="#E8222A" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+        </div>
+        <div>
+          <h5>Nossa Localização</h5>
+          <p>Rua Póvoa de Varzim, 661 – Jardim Paquetá, BH – MG</p>
+        </div>
+      </div>
+      <div class="info-box">
+        <div class="info-ico">
+          <svg width="20" height="20" fill="none" stroke="#0D2E6E" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.05 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        </div>
+        <div>
+          <h5>Telefone</h5>
+          <p>(31) 9 9999-9999 — ligue ou mande WhatsApp</p>
+        </div>
+      </div>
+      <div class="info-box yellow">
+        <div class="info-ico">
+          <svg width="20" height="20" fill="none" stroke="#b07a00" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h5>Pagamento na Entrega</h5>
+          <p>Pix, dinheiro, cartão débito ou crédito. Sem taxa de entrega.</p>
+        </div>
+      </div>
+
+      <div class="hours-box">
+        <h5>
+          <svg width="16" height="16" fill="none" stroke="#F5A800" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Horário de Atendimento
+        </h5>
+        <div class="hour-row"><span>Segunda a Sexta</span><span>08h – 18h</span></div>
+        <div class="hour-row"><span>Sábado</span><span>08h – 18h</span></div>
+        <div class="hour-row"><span>Domingo</span><span>Fechados</span></div>
+        <div class="hour-row"><span>Feriados</span><span>08h – 18h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section id="avaliacoes">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Avaliações</p>
+    <h2 class="sec-title">O que dizem nossos clientes</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="rating-hero">
+    <div>
+      <div class="rating-num">4.9</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">+200 avaliações no Google</div>
+    </div>
+    <div style="flex:1">
+      <div class="rating-label">Excelente atendimento na região</div>
+      <p style="color:rgba(255,255,255,.65);font-size:.88rem;max-width:440px">A JM Gás é referência no Jardim Paquetá pela pontualidade, honestidade e qualidade dos produtos entregues.</p>
+    </div>
+    <a href="https://g.page/r/review" target="_blank" style="background:white;color:var(--jm-blue);font-weight:700;font-size:.85rem;padding:.75rem 1.4rem;border-radius:var(--radius);text-decoration:none;white-space:nowrap;flex-shrink:0">
+      ⭐ Avaliar no Google
+    </a>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Pedi às 18h e chegou em menos de 20 minutos. Entregador super simpático e o botijão veio lacrado. Nunca mais peço em outro lugar!"</p>
+      <div class="rev-author">
+        <div class="rev-avatar">MC</div>
+        <div>
+          <div class="rev-name">Maria Carvalho</div>
+          <div class="rev-loc">Jardim Paquetá, BH</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Uso a JM Gás todo mês no meu restaurante. Sempre pontuais e com nota fiscal. Serviço de confiança mesmo. Recomendo demais!"</p>
+      <div class="rev-author">
+        <div class="rev-avatar">RP</div>
+        <div>
+          <div class="rev-name">Roberto Pires</div>
+          <div class="rev-loc">São Bernardo, BH</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Moro sozinha e fico tranquila porque sei que posso contar com a JM. Entregam no horário, são educados e o preço é justo."</p>
+      <div class="rev-author">
+        <div class="rev-avatar">AS</div>
+        <div>
+          <div class="rev-name">Ana Santos</div>
+          <div class="rev-loc">Paquetá, BH</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <div class="footer-logo-box" style="background:#1a1a1a;border:1px solid rgba(255,255,255,.12)">
+          <svg width="32" height="36" viewBox="0 0 38 44" fill="none">
+            <rect x="12" y="2" width="14" height="5" rx="2.5" fill="#D95A2B"/>
+            <path d="M5 12 L19 24 L33 12" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M5 12 L5 34 Q5 41 19 41 Q33 41 33 34 L33 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M10 38 Q10 42 19 42 Q28 42 28 38" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="footer-logo-text">JM Gás</div>
+      </div>
+      <p>Revenda de gás e água mineral no Jardim Paquetá, Belo Horizonte. Segurança, qualidade e entrega rápida.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Produtos</h5>
+      <a href="#produtos">Botijão P13</a>
+      <a href="#produtos">Botijão P45</a>
+      <a href="#produtos">Recarga P13</a>
+      <a href="#produtos">Água Mineral 20L</a>
+    </div>
+    <div class="footer-col">
+      <h5>A Empresa</h5>
+      <a href="#sobre">Sobre Nós</a>
+      <a href="#diferenciais">Nossos Diferenciais</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#pedido">Fazer Pedido</a>
+    </div>
+    <div class="footer-col">
+      <h5>Endereço</h5>
+      <div class="footer-address">
+        <strong>JM Gás – BH</strong>
+        Rua Póvoa de Varzim, 661<br>
+        Jardim Paquetá<br>
+        Belo Horizonte – MG<br>
+        CEP: 31340-060
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 JM Gás – Jardim Paquetá, Belo Horizonte. Todos os direitos reservados.</span>
+    <span>Revenda autorizada ANP</span>
+  </div>
+</footer>
+
+<!-- Float WPP -->
+<a class="float-wpp" href="https://wa.me/553134981593?text=Olá, vi o site da JM Gás e quero fazer um pedido!" target="_blank" title="WhatsApp JM Gás">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  function selectProd(name) {
+    document.getElementById('prod').value = name;
+    document.getElementById('pedido').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function enviarEmail() {
+    const nome     = document.getElementById('nome').value.trim();
+    const fone     = document.getElementById('fone').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const prod     = document.getElementById('prod').value;
+    const mensagem = document.getElementById('mensagem').value.trim();
+
+    if (!nome || !email) {
+      alert('Por favor, preencha seu nome e e-mail.');
+      return;
+    }
+
+    const assunto = encodeURIComponent('Contato via site – JM Gás');
+    const corpo   = encodeURIComponent(
+      `Olá, JM Gás!\n\n` +
+      `Nome: ${nome}\n` +
+      `Telefone: ${fone || 'não informado'}\n` +
+      `Produto de interesse: ${prod || 'não informado'}\n\n` +
+      `Mensagem:\n${mensagem || '(sem mensagem adicional)'}\n\n` +
+      `Atenciosamente,\n${nome}`
+    );
+
+    window.location.href = `mailto:contato@jmgas.com.br?subject=${assunto}&body=${corpo}`;
+  }
+</script>
+</body>
+</html>
